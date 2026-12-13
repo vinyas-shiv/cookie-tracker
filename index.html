@@ -62,267 +62,356 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       transition: background 0.2s, color 0.2s;
     }
-    .container {
-      max-width: 820px;
+    .app {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 16px 48px;
     }
     header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
     }
-    h1 {
-      margin: 0;
-      font-size: 1.6rem;
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .subtitle {
-      margin: 2px 0 0;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: var(--alert);
+      color: #fff;
+      border-color: var(--alert);
+    }
+    .btn-toggle-on {
+      background: var(--stat-bg);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
       color: var(--muted);
+      font-weight: 700;
       font-size: 0.9rem;
     }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .overdue-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--due-bg);
+      border: 1px solid var(--alert);
+      color: var(--alert);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .overdue-banner.visible { display: flex; }
+    .overdue-actions { display: flex; gap: 8px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
     }
-    .grid {
+    .puppy-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .wag-tail {
+      transform-origin: 18px 42px;
+      animation: wag 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes wag {
+      from { transform: rotate(-14deg); }
+      to { transform: rotate(16deg); }
+    }
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
+      margin-bottom: 14px;
     }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input[type="text"], input[type="number"], input[type="time"] {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--input-border);
-      background: var(--input-bg);
-      color: var(--text);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    .stat-box {
-      background: var(--stat-bg);
-      border: 1px solid var(--stat-border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .stat-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-top: 2px;
-    }
-    .stat-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .timers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .timer-box {
-      border: 2px solid var(--border);
-      border-radius: 12px;
+    .countdown-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 14px;
-      text-align: center;
     }
-    .timer-box.due {
-      border-color: var(--alert);
+    .countdown-card.due {
       background: var(--due-bg);
+      border-color: var(--alert);
     }
-    .timer-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .timer-clock {
-      font-size: 1.7rem;
+    .countdown-time {
+      font-size: 1.55rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin: 4px 0;
     }
-    .timer-box.due .timer-clock { color: var(--alert); }
-    .actions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-    }
-    .action-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 16px 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s, opacity 0.15s;
-    }
-    .action-btn:active { transform: scale(0.97); }
-    .btn-food { background: var(--food); }
-    .btn-urine { background: var(--urine); }
-    .btn-poop { background: var(--poop); }
-    .btn-walk { background: var(--walk); }
-    .small-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .small-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .small-btn.secondary {
+    .progress-track {
+      height: 8px;
       background: var(--secondary-bg);
-      color: var(--secondary-text);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
     }
-    .small-btn.danger {
-      background: var(--alert);
-      color: #fff;
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.4s ease;
     }
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .history-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-    .history-item {
+    .logger-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .history-item:last-child { border-bottom: none; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fff;
-      margin-right: 8px;
+    .tap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .del-btn {
-      background: none;
+    .tap-card {
       border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.9rem;
+      color: #fff;
+      padding: 16px 12px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
     }
-    .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 16px; }
-    .toggle-label {
-      display: inline-flex;
+    .tap-food { background: var(--food); }
+    .tap-urine { background: var(--urine); }
+    .tap-poop { background: var(--poop); }
+    .tap-walk { background: var(--walk); }
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .chips-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      border: 1px solid var(--border);
+    }
+    .chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="text"], input[type="number"], input[type="time"], input[type="datetime-local"], select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .toggle-row {
+      display: flex;
       align-items: center;
       gap: 8px;
+      margin: 8px 0;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      margin-bottom: 0;
     }
-    .toggle-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .row-flex {
-      display: flex;
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
+    }
+    .plan-tile {
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .plan-tile .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin: 4px 0;
+    }
+    .plan-tile .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .danger-zone {
       background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-    .danger-zone h2 {
+      border: 1px solid var(--danger-border);
       color: var(--danger-text);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 20px;
     }
-    .danger-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .modal-overlay {
+    .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
       background: var(--modal-backdrop);
-      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 1000;
+      z-index: 100;
     }
-    .modal-overlay.open {
-      display: flex;
-    }
-    .modal-content {
+    .modal-backdrop.open { display: flex; }
+    .modal {
       background: var(--modal-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
+      padding: 20px;
       max-width: 440px;
       width: 100%;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-    }
-    .modal-content h3 {
-      margin: 0 0 8px;
-      color: var(--danger-text);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
     }
     .modal-actions {
       display: flex;
@@ -330,399 +419,332 @@
       gap: 8px;
       margin-top: 16px;
     }
+    .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app">
     <header>
-      <div>
-        <h1>🐾 <span id="headerName">Cookie</span> Tracker</h1>
-        <p class="subtitle">Smart dog feeding, urine, poop &amp; walk tracker with age-based reminders</p>
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="34" r="22" fill="#f59e0b"/>
+          <ellipse cx="16" cy="24" rx="7" ry="12" transform="rotate(-18 16 24)" fill="#b45309"/>
+          <ellipse cx="48" cy="24" rx="7" ry="12" transform="rotate(18 48 24)" fill="#b45309"/>
+          <circle cx="25" cy="31" r="3" fill="#1f2937"/>
+          <circle cx="39" cy="31" r="3" fill="#1f2937"/>
+          <ellipse cx="32" cy="39" rx="5" ry="3.5" fill="#1f2937"/>
+          <path d="M27 44 Q32 49 37 44" stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 id="headerDogName">Cookie Tracker</h1>
+          <span class="pill" id="lifeStagePill">Puppy · 4 mo</span>
+        </div>
       </div>
-      <div class="toolbar">
-        <button class="small-btn secondary" id="themeToggleBtn" type="button">🌙 Night</button>
-        <button class="small-btn" id="notifBtn" type="button">Enable Notifications</button>
-        <button class="small-btn secondary" id="testAlertBtn" type="button">Test Chime</button>
+      <div class="header-controls">
+        <button id="alertsToggleBtn" type="button">🔔 Alerts: ON</button>
+        <button id="muteToggleBtn" type="button">🔊 Chime</button>
+        <button id="installAppBtn" type="button" style="display:none;">📲 Install App</button>        <button id="themeToggleBtn" type="button">🌙 Night</button>
       </div>
     </header>
 
-    <section class="card">
-      <h2>Dog Profile &amp; Daytime Schedule</h2>
-      <div class="grid">
+    <div class="overdue-banner" id="overdueBanner" role="alert">
+      <span id="overdueText">Meal or Potty check is overdue!</span>
+      <div class="overdue-actions">
+        <button id="overdueLogNowBtn" class="btn-danger" type="button">Log Now</button>
+        <button id="overdueSnoozeBtn" type="button">Snooze 15m</button>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="tracker" type="button">🐾 Tracker</button>
+      <button class="tab-btn" data-tab="plan" type="button">🐶 Dog Info &amp; Plan</button>
+      <button class="tab-btn" data-tab="reminders" type="button">🔔 Reminders &amp; Log</button>
+    </nav>
+
+    <section id="tab-tracker" class="tab-panel active">
+      <div class="card puppy-status">
+        <svg width="74" height="64" viewBox="0 0 80 64" aria-hidden="true">
+          <path class="wag-tail" d="M18 42 Q6 28 14 18" stroke="#b45309" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="38" cy="42" rx="20" ry="13" fill="#f59e0b"/>
+          <circle cx="56" cy="26" r="13" fill="#f59e0b"/>
+          <ellipse cx="48" cy="22" rx="4" ry="8" transform="rotate(-15 48 22)" fill="#b45309"/>
+          <ellipse cx="64" cy="22" rx="4" ry="8" transform="rotate(15 64 22)" fill="#b45309"/>
+          <circle cx="53" cy="24" r="2" fill="#1f2937"/>
+          <circle cx="61" cy="24" r="2" fill="#1f2937"/>
+          <circle cx="65" cy="29" r="2.5" fill="#1f2937"/>
+          <rect x="24" y="50" width="6" height="10" rx="3" fill="#d97706"/>
+          <rect x="46" y="50" width="6" height="10" rx="3" fill="#d97706"/>
+        </svg>
         <div>
-          <label for="dogName">Dog's Name</label>
-          <input type="text" id="dogName" value="Cookie" />
-        </div>
-        <div>
-          <label for="ageYears">Age (Years)</label>
-          <input type="number" id="ageYears" min="0" max="25" value="0" />
-        </div>
-        <div>
-          <label for="ageMonths">Age (Months)</label>
-          <input type="number" id="ageMonths" min="0" max="11" value="4" />
-        </div>
-        <div>
-          <label for="weightKg">Weight (kg)</label>
-          <input type="number" id="weightKg" min="0.5" max="100" step="0.5" value="5" />
-        </div>
-        <div>
-          <label for="dayStart">Daytime Start</label>
-          <input type="time" id="dayStart" value="07:00" />
-        </div>
-        <div>
-          <label for="dayEnd">Daytime End</label>
-          <input type="time" id="dayEnd" value="22:00" />
+          <h2 id="puppyStatusTitle">Cookie is happy &amp; on schedule!</h2>
+          <p class="muted" id="puppyStatusSub" style="margin:0;">Tap an activity below to log meals, potty breaks, and walks.</p>
         </div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2>Age-Based Care Plan</h2>
+      <div class="grid-2">
+        <div class="countdown-card" id="mealCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>🍖 Next Meal</strong>
+            <span class="muted" id="mealDueAt">--:--</span>
+          </div>
+          <div class="countdown-time" id="mealCountdown">--:--:--</div>
+          <div class="muted" id="mealSub">Waiting for first log</div>
+          <div class="progress-track"><div class="progress-fill" id="mealProgress"></div></div>
+        </div>
+
+        <div class="countdown-card" id="walkCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>🦮 Next Walk / Potty</strong>
+            <span class="muted" id="walkDueAt">--:--</span>
+          </div>
+          <div class="countdown-time" id="walkCountdown">--:--:--</div>
+          <div class="muted" id="walkSub">Waiting for first log</div>
+          <div class="progress-track"><div class="progress-fill" id="walkProgress"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="logger-header">
+          <h2 style="margin:0;">One-Tap Activity Logger</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="openEarlierModalBtn" type="button">+ Log Earlier Time</button>
+            <button id="undoLastBtn" type="button">↩ Undo Last</button>
+          </div>
+        </div>
+
+        <div class="tap-grid">
+          <button class="tap-card tap-food" data-log="food" type="button">🍖 Ate Food</button>
+          <button class="tap-card tap-urine" data-log="urine" type="button">💧 Did Urine</button>
+          <button class="tap-card tap-poop" data-log="poop" type="button">💩 Did Poop</button>
+          <button class="tap-card tap-walk" data-log="walk" type="button">🦮 Walked Out</button>
+        </div>
+
+        <div class="chips-row">
+          <span class="chips-label">Portion:</span>
+          <button class="chip portion-chip selected" data-portion="Full Meal" type="button">Full Meal</button>
+          <button class="chip portion-chip" data-portion="Half Meal" type="button">Half Meal</button>
+          <button class="chip portion-chip" data-portion="Treat" type="button">Treat</button>
+        </div>
+        <div class="chips-row">
+          <span class="chips-label">Stool:</span>
+          <button class="chip stool-chip selected" data-stool="Normal" type="button">Normal</button>
+          <button class="chip stool-chip" data-stool="Soft" type="button">Soft</button>
+          <button class="chip stool-chip" data-stool="Firm" type="button">Firm</button>
+        </div>
+      </div>
+
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Life Stage</div>
-          <div class="stat-val" id="lifeStage">Puppy</div>
-          <div class="stat-sub" id="totalAgeText">4 months old</div>
+        <div class="stat-box"><div class="stat-num" id="statFood">0</div><div class="stat-lbl">🍖 Meals / Treats</div></div>
+        <div class="stat-box"><div class="stat-num" id="statUrine">0</div><div class="stat-lbl">💧 Urine</div></div>
+        <div class="stat-box"><div class="stat-num" id="statPoop">0</div><div class="stat-lbl">💩 Poop</div></div>
+        <div class="stat-box"><div class="stat-num" id="statWalk">0</div><div class="stat-lbl">🦮 Walks</div></div>
+      </div>
+
+      <div class="card">
+        <div class="logger-header">
+          <h2 style="margin:0;">Today's Timeline</h2>
+          <button id="loadSampleBtn" type="button">Load Sample Day</button>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Feeding Frequency</div>
-          <div class="stat-val" id="feedFreq">3 meals/day</div>
-          <div class="stat-sub" id="feedIntervalText">Every ~5.0 hrs (daytime)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Meal Portion</div>
-          <div class="stat-val" id="mealPortion">~67 g/meal</div>
-          <div class="stat-sub" id="dailyPortionText">~200 g/day total</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Walk / Potty Interval</div>
-          <div class="stat-val" id="pottyInterval">Every 4.0 hrs</div>
-          <div class="stat-sub">+ 15-min post-meal potty check</div>
-        </div>
+        <div id="todayTimeline"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Live Countdown Timers</h2>
-      <div class="timers-grid">
-        <div class="timer-box" id="feedTimerBox">
-          <div class="timer-title">Next Meal</div>
-          <div class="timer-clock" id="feedCountdown">--:--:--</div>
-          <div class="stat-sub" id="feedStatus">Log a meal to start</div>
+    <section id="tab-plan" class="tab-panel">
+      <div class="card">
+        <h2>Quick Age Presets</h2>
+        <div class="presets-row">
+          <button class="preset-btn" data-preset="young_pup" type="button">2 mo Young Pup</button>
+          <button class="preset-btn" data-preset="puppy" type="button">4 mo Puppy</button>
+          <button class="preset-btn" data-preset="large_junior" type="button">8 mo Large Junior</button>
+          <button class="preset-btn" data-preset="adult" type="button">3 yr Adult</button>
+          <button class="preset-btn" data-preset="senior" type="button">10 yr Senior</button>
         </div>
-        <div class="timer-box" id="walkTimerBox">
-          <div class="timer-title">Next Walk / Potty</div>
-          <div class="timer-clock" id="walkCountdown">--:--:--</div>
-          <div class="stat-sub" id="walkStatus">Log walk or potty to start</div>
+
+        <h2>Dog Profile &amp; Schedule</h2>
+        <div class="form-grid">
+          <label class="field">Dog Name<input id="dogName" type="text" value="Cookie" /></label>
+          <label class="field">Age (Years)<input id="ageYears" type="number" min="0" max="25" value="0" /></label>
+          <label class="field">Age (Months)<input id="ageMonths" type="number" min="0" max="11" value="4" /></label>
+          <label class="field">Weight (kg)<input id="weightKg" type="number" min="0.5" max="100" step="0.1" value="8" /></label>
+          <label class="field">Neuter / Activity Profile
+            <select id="activityProfile">
+              <option value="3.0">Puppy &lt; 4 mo (3.0× RER)</option>
+              <option value="2.0" selected>Puppy 4–12 mo (2.0× RER)</option>
+              <option value="1.6">Neutered Adult (1.6× RER)</option>
+              <option value="1.8">Intact Adult (1.8× RER)</option>
+              <option value="2.5">Active / Working (2.5× RER)</option>
+              <option value="1.2">Weight Loss / Inactive (1.2× RER)</option>
+              <option value="1.4">Senior (1.4× RER)</option>
+            </select>
+          </label>
+          <label class="field">Food Density (kcal / 100g)<input id="foodKcal" type="number" min="100" max="700" value="365" /></label>
+          <label class="field">Daytime Wake Time<input id="wakeTime" type="time" value="07:00" /></label>
+          <label class="field">Bedtime<input id="bedTime" type="time" value="22:00" /></label>
+          <label class="field">Meal Interval Override (hrs, 0=auto)<input id="customMealHrs" type="number" min="0" max="24" step="0.5" value="0" /></label>
+          <label class="field">Walk/Potty Interval Override (hrs, 0=auto)<input id="customWalkHrs" type="number" min="0" max="24" step="0.5" value="0" /></label>
         </div>
-        <div class="timer-box" id="postMealBox">
-          <div class="timer-title">15-Min Post-Meal Potty Check</div>
-          <div class="timer-clock" id="postMealCountdown">Inactive</div>
-          <div class="stat-sub" id="postMealStatus">Starts after Ate Food</div>
-        </div>
+
+        <label class="toggle-row"><input id="postMealPottyToggle" type="checkbox" checked /> 15-Minute Post-Meal Potty Check</label>
+        <label class="toggle-row"><input id="seniorSplitToggle" type="checkbox" /> Senior Gentle 3-Meal Split</label>
+      </div>
+
+      <div class="card">
+        <h2>WSAVA Veterinary Care Plan (6-Tile Summary)</h2>
+        <div class="plan-grid" id="wsavaGrid"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Quick Log (One-Tap)</h2>
-      <div class="actions-grid">
-        <button class="action-btn btn-food" data-type="Ate Food"><span>🍖</span>Ate Food</button>
-        <button class="action-btn btn-urine" data-type="Did Urine"><span>💧</span>Did Urine</button>
-        <button class="action-btn btn-poop" data-type="Did Poop"><span>💩</span>Did Poop</button>
-        <button class="action-btn btn-walk" data-type="Walked Out"><span>🐕</span>Walked Out</button>
+    <section id="tab-reminders" class="tab-panel">
+      <div class="card">
+        <h2>Notifications &amp; Calendar</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="notifBtn" class="btn-primary" type="button">Enable System Notifications</button>
+          <button id="testAlertBtn" type="button">Test Reminder &amp; Chime</button>
+          <button id="exportIcsBtn" type="button">Add Daily Schedule to Calendar (.ics)</button>
+        </div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2>Closed-Tab Calendar Reminders</h2>
-      <p class="stat-sub" style="margin-top:0;">Export your dog's daily feeding and walk/potty schedule to your phone or computer's built-in Calendar app with alarms so reminders fire even when the browser tab is closed—no extra app required.</p>
-      <div class="row-flex">
-        <button class="small-btn" id="downloadIcsBtn" type="button">Download Daily Schedule (.ics)</button>
-        <span class="stat-sub" id="icsStatus"></span>
+      <div class="card">
+        <div class="logger-header">
+          <h2 style="margin:0;">Full Activity Log &amp; Backup</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportJsonBtn" type="button">Export JSON</button>
+            <button id="importJsonBtn" type="button">Import JSON</button>
+            <input id="importJsonInput" type="file" accept="application/json,.json" style="display:none;" />
+          </div>
+        </div>
+        <div class="chips-row" style="margin-bottom:12px;">
+          <span class="chips-label">Filter:</span>
+          <button class="chip filter-chip selected" data-filter="all" type="button">All</button>
+          <button class="chip filter-chip" data-filter="food" type="button">🍖 Food</button>
+          <button class="chip filter-chip" data-filter="urine" type="button">💧 Urine</button>
+          <button class="chip filter-chip" data-filter="poop" type="button">💩 Poop</button>
+          <button class="chip filter-chip" data-filter="walk" type="button">🦮 Walk</button>
+        </div>
+        <div id="fullHistoryList"></div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2 style="margin:0 0 8px;">Activity History</h2>
-      <ul class="history-list" id="historyList"></ul>
-    </section>
-
-    <section class="card danger-zone">
-      <h2>Danger Zone</h2>
-      <p class="stat-sub" style="margin-top:0;">Clearing history permanently removes all logged activities. Unlock the Safety Lock below to enable this action.</p>
-      <div class="danger-controls">
-        <label class="toggle-label">
-          <input type="checkbox" id="safetyLockToggle" />
-          <span>Safety Lock: Unlock Clear History</span>
+      <div class="danger-zone">
+        <h2 style="margin-top:0;">Danger Zone</h2>
+        <p style="margin-top:0;">Permanently delete all logged meals, potty breaks, and walks from this device.</p>
+        <label class="toggle-row">
+          <input id="safetyLockCheckbox" type="checkbox" checked />
+          🔒 Safety Lock (uncheck to enable Clear History)
         </label>
-        <button class="small-btn danger" id="clearHistoryBtn" type="button" disabled>Clear History</button>
+        <button id="openClearModalBtn" class="btn-danger" type="button" disabled style="margin-top:8px;">Clear All History</button>
       </div>
     </section>
   </div>
 
-  <div class="modal-overlay" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
-    <div class="modal-content">
-      <h3 id="clearModalTitle">Permanently Clear All History?</h3>
-      <p class="stat-sub" style="margin-bottom:12px;">This will permanently delete all logged meals, urine, poop, and walk records. This cannot be undone.</p>
-      <label class="toggle-label">
-        <input type="checkbox" id="confirmClearCheck" />
-        <span>Yes, permanently clear all history</span>
+  <div class="modal-backdrop" id="earlierModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="earlierTitle">
+      <h3 id="earlierTitle" style="margin-top:0;">+ Log Earlier Time</h3>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <label class="field">Activity Type
+          <select id="earlierType">
+            <option value="food">🍖 Ate Food</option>
+            <option value="urine">💧 Did Urine</option>
+            <option value="poop">💩 Did Poop</option>
+            <option value="walk">🦮 Walked Out</option>
+          </select>
+        </label>
+        <label class="field">Date &amp; Time<input id="earlierDateTime" type="datetime-local" /></label>
+        <label class="field">Detail / Note<input id="earlierNote" type="text" placeholder="e.g. Full Meal, Normal, Park walk" /></label>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelEarlierBtn" type="button">Cancel</button>
+        <button id="saveEarlierBtn" class="btn-primary" type="button">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="clearModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+      <h3 id="clearTitle" style="margin-top:0;color:var(--alert);">Confirm Clear History</h3>
+      <p class="muted">This action cannot be undone. All saved activity entries will be permanently removed.</p>
+      <label class="toggle-row">
+        <input id="clearConfirmCheckbox" type="checkbox" />
+        Yes, I want to permanently clear this history
       </label>
       <div class="modal-actions">
-        <button class="small-btn secondary" id="keepHistoryBtn" type="button">Keep History</button>
-        <button class="small-btn danger" id="confirmClearBtn" type="button" disabled>Confirm Clear History</button>
+        <button id="keepHistoryBtn" type="button">Keep History</button>
+        <button id="confirmClearBtn" class="btn-danger" type="button" disabled>Confirm Clear History</button>
       </div>
     </div>
   </div>
 
   <script>
-    const PROFILE_KEY = 'cookie_tracker_profile_v1';
-    const LOGS_KEY = 'cookie_tracker_logs_v1';
-    const FIRED_KEY = 'cookie_tracker_fired_v1';
-    const THEME_KEY = 'cookie_tracker_theme_v1';
+    if ('serviceWorker' in navigator) {
+      let swRegistration = null; navigator.serviceWorker.register('./sw.js').then(reg => { swRegistration = reg; }).catch(() => {}); let deferredInstallPrompt = null; window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; const b = document.getElementById('installAppBtn'); if (b) b.style.display = ''; }); window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; const b = document.getElementById('installAppBtn'); if (b) b.style.display = 'none'; }); document.getElementById('installAppBtn').addEventListener('click', async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice.catch(() => {}); deferredInstallPrompt = null; document.getElementById('installAppBtn').style.display = 'none'; });
+    }
 
-    const els = {
-      headerName: document.getElementById('headerName'),
-      dogName: document.getElementById('dogName'),
-      ageYears: document.getElementById('ageYears'),
-      ageMonths: document.getElementById('ageMonths'),
-      weightKg: document.getElementById('weightKg'),
-      dayStart: document.getElementById('dayStart'),
-      dayEnd: document.getElementById('dayEnd'),
-      lifeStage: document.getElementById('lifeStage'),
-      totalAgeText: document.getElementById('totalAgeText'),
-      feedFreq: document.getElementById('feedFreq'),
-      feedIntervalText: document.getElementById('feedIntervalText'),
-      mealPortion: document.getElementById('mealPortion'),
-      dailyPortionText: document.getElementById('dailyPortionText'),
-      pottyInterval: document.getElementById('pottyInterval'),
-      feedCountdown: document.getElementById('feedCountdown'),
-      feedStatus: document.getElementById('feedStatus'),
-      feedTimerBox: document.getElementById('feedTimerBox'),
-      walkCountdown: document.getElementById('walkCountdown'),
-      walkStatus: document.getElementById('walkStatus'),
-      walkTimerBox: document.getElementById('walkTimerBox'),
-      postMealCountdown: document.getElementById('postMealCountdown'),
-      postMealStatus: document.getElementById('postMealStatus'),
-      postMealBox: document.getElementById('postMealBox'),
-      historyList: document.getElementById('historyList'),
-      notifBtn: document.getElementById('notifBtn'),
-      testAlertBtn: document.getElementById('testAlertBtn'),
-      themeToggleBtn: document.getElementById('themeToggleBtn'),
-      safetyLockToggle: document.getElementById('safetyLockToggle'),
-      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
-      clearModal: document.getElementById('clearModal'),
-      confirmClearCheck: document.getElementById('confirmClearCheck'),
-      keepHistoryBtn: document.getElementById('keepHistoryBtn'),
-      confirmClearBtn: document.getElementById('confirmClearBtn'),
-      downloadIcsBtn: document.getElementById('downloadIcsBtn'),
-      icsStatus: document.getElementById('icsStatus')
+    const STORAGE_LOGS = 'cookie_tracker_logs_v2';
+    const STORAGE_PROFILE = 'cookie_tracker_profile_v2';
+    const STORAGE_THEME = 'cookie_tracker_theme';
+    const STORAGE_SETTINGS = 'cookie_tracker_settings_v2';
+
+    const PRESETS = {
+      young_pup: { name: 'Cookie', ageYears: 0, ageMonths: 2, weightKg: 3.5, activityProfile: '3.0', foodKcal: 380, seniorSplit: false },
+      puppy: { name: 'Cookie', ageYears: 0, ageMonths: 4, weightKg: 8, activityProfile: '2.0', foodKcal: 365, seniorSplit: false },
+      large_junior: { name: 'Cookie', ageYears: 0, ageMonths: 8, weightKg: 20, activityProfile: '2.0', foodKcal: 360, seniorSplit: false },
+      adult: { name: 'Cookie', ageYears: 3, ageMonths: 0, weightKg: 18, activityProfile: '1.6', foodKcal: 360, seniorSplit: false },
+      senior: { name: 'Cookie', ageYears: 10, ageMonths: 0, weightKg: 18, activityProfile: '1.4', foodKcal: 340, seniorSplit: true }
     };
 
+    let logs = JSON.parse(localStorage.getItem(STORAGE_LOGS) || '[]');
+    let settings = Object.assign({ alerts: true, muted: false, snoozeUntil: 0 }, JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || '{}'));
+    let profile = Object.assign({
+      name: 'Cookie', ageYears: 0, ageMonths: 4, weightKg: 8, activityProfile: '2.0',
+      foodKcal: 365, wakeTime: '07:00', bedTime: '22:00', customMealHrs: 0, customWalkHrs: 0,
+      postMealPotty: true, seniorSplit: false
+    }, JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}'));
+
+    let selectedPortion = 'Full Meal';
+    let selectedStool = 'Normal';
+    let historyFilter = 'all';
+
+    const $ = (id) => document.getElementById(id);
+
     function applyTheme(theme) {
-      const isDark = theme === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      els.themeToggleBtn.textContent = isDark ? '☀️ Day' : '🌙 Night';
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#d97706');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_THEME, theme);
+      $('themeToggleBtn').textContent = theme === 'dark' ? '☀️ Day' : '🌙 Night';
     }
-
-    function loadTheme() {
-      const saved = localStorage.getItem(THEME_KEY) || 'light';
-      applyTheme(saved);
-    }
-
-    els.themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+    applyTheme(localStorage.getItem(STORAGE_THEME) || 'light');
+    $('themeToggleBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
     });
 
-    function loadProfile() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
-        if (saved) {
-          els.dogName.value = saved.name ?? 'Cookie';
-          els.ageYears.value = saved.years ?? 0;
-          els.ageMonths.value = saved.months ?? 4;
-          els.weightKg.value = saved.weight ?? 5;
-          els.dayStart.value = saved.dayStart ?? '07:00';
-          els.dayEnd.value = saved.dayEnd ?? '22:00';
-        }
-      } catch {}
+    function renderHeaderControls() {
+      $('alertsToggleBtn').textContent = settings.alerts ? '🔔 Alerts: ON' : '🔕 Alerts: OFF';
+      $('alertsToggleBtn').classList.toggle('btn-toggle-on', settings.alerts);
+      $('muteToggleBtn').textContent = settings.muted ? '🔇 Muted' : '🔊 Chime';
     }
+    $('alertsToggleBtn').addEventListener('click', () => {
+      settings.alerts = !settings.alerts;
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      renderHeaderControls();
+      tick();
+    });
+    $('muteToggleBtn').addEventListener('click', () => {
+      settings.muted = !settings.muted;
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      renderHeaderControls();
+    });
+    renderHeaderControls();
 
-    function saveProfile() {
-      const profile = {
-        name: els.dogName.value.trim() || 'Cookie',
-        years: Math.max(0, Number(els.ageYears.value) || 0),
-        months: Math.max(0, Math.min(11, Number(els.ageMonths.value) || 0)),
-        weight: Math.max(0.5, Number(els.weightKg.value) || 5),
-        dayStart: els.dayStart.value || '07:00',
-        dayEnd: els.dayEnd.value || '22:00'
-      };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      return profile;
-    }
-
-    function loadLogs() {
-      try { return JSON.parse(localStorage.getItem(LOGS_KEY)) || []; } catch { return []; }
-    }
-
-    function saveLogs(logs) {
-      localStorage.setItem(LOGS_KEY, JSON.stringify(logs));
-    }
-
-    function getFiredMap() {
-      try { return JSON.parse(localStorage.getItem(FIRED_KEY)) || {}; } catch { return {}; }
-    }
-
-    function setFired(key, ts) {
-      const m = getFiredMap();
-      m[key] = ts;
-      localStorage.setItem(FIRED_KEY, JSON.stringify(m));
-    }
-
-    function parseMinutes(hhmm) {
-      const [h, m] = hhmm.split(':').map(Number);
-      return (h || 0) * 60 + (m || 0);
-    }
-
-    function computePlan(p) {
-      const totalMonths = p.years * 12 + p.months;
-      let stage = 'Adult';
-      let mealsPerDay = 2;
-      let foodPct = 0.025;
-      let pottyHours = 5.0;
-      let pottyLabel = '4.5–5.5 hrs';
-
-      if (totalMonths < 12) {
-        stage = 'Puppy';
-        if (totalMonths < 4) { mealsPerDay = 4; foodPct = 0.05; }
-        else if (totalMonths < 6) { mealsPerDay = 3; foodPct = 0.04; }
-        else { mealsPerDay = 2; foodPct = 0.03; }
-        pottyHours = Math.max(1, totalMonths);
-        pottyLabel = `${pottyHours.toFixed(1)} hrs (~1 hr/mo)`;
-      } else if (p.years >= 7) {
-        stage = 'Senior';
-        mealsPerDay = 2;
-        foodPct = 0.02;
-        pottyHours = 3.5;
-        pottyLabel = '3.5 hrs';
-      }
-
-      let dayMins = parseMinutes(p.dayEnd) - parseMinutes(p.dayStart);
-      if (dayMins <= 0) dayMins += 24 * 60;
-      const feedIntervalHours = (dayMins / 60) / mealsPerDay;
-      const dailyGrams = Math.round(p.weight * 1000 * foodPct);
-      const mealGrams = Math.round(dailyGrams / mealsPerDay);
-
-      return { totalMonths, stage, mealsPerDay, feedIntervalHours, dailyGrams, mealGrams, pottyHours, pottyLabel };
-    }
-
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
-
-    function formatIcsLocal(date) {
-      return (
-        date.getFullYear() +
-        pad2(date.getMonth() + 1) +
-        pad2(date.getDate()) +
-        'T' +
-        pad2(date.getHours()) +
-        pad2(date.getMinutes()) +
-        '00'
-      );
-    }
-
-    function buildDailyIcs(p, plan) {
-      const now = new Date();
-      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-      const startMins = parseMinutes(p.dayStart);
-      let dayMins = parseMinutes(p.dayEnd) - startMins;
-      if (dayMins <= 0) dayMins += 24 * 60;
-      const stamp = formatIcsLocal(now);
-
-      const events = [];
-      const addEvent = (uid, offsetMins, summary, desc) => {
-        const dtStart = new Date(base.getTime() + offsetMins * 60 * 1000);
-        const dtEnd = new Date(dtStart.getTime() + 15 * 60 * 1000);
-        events.push([
-          'BEGIN:VEVENT',
-          `UID:${uid}@cookietracker`,
-          `DTSTAMP:${stamp}`,
-          `DTSTART:${formatIcsLocal(dtStart)}`,
-          `DTEND:${formatIcsLocal(dtEnd)}`,
-          'RRULE:FREQ=DAILY',
-          `SUMMARY:${summary}`,
-          `DESCRIPTION:${desc}`,
-          'BEGIN:VALARM',
-          'ACTION:DISPLAY',
-          `DESCRIPTION:${summary}`,
-          'TRIGGER:PT0S',
-          'END:VALARM',
-          'END:VEVENT'
-        ].join('\r\n'));
-      };
-
-      const feedStepMins = Math.round(plan.feedIntervalHours * 60);
-      for (let i = 0; i < plan.mealsPerDay; i++) {
-        const mealOffset = startMins + i * feedStepMins;
-        addEvent(
-          `meal-${i + 1}-${Date.now()}`,
-          mealOffset,
-          `Feed ${p.name} (Meal ${i + 1}/${plan.mealsPerDay})`,
-          `Recommended portion: ~${plan.mealGrams} g`
-        );
-        addEvent(
-          `postmeal-${i + 1}-${Date.now()}`,
-          mealOffset + 15,
-          `Post-meal potty check for ${p.name}`,
-          `15 minutes after Meal ${i + 1}`
-        );
-      }
-
-      const pottyStepMins = Math.max(30, Math.round(plan.pottyHours * 60));
-      let walkIdx = 1;
-      for (let m = startMins; m <= startMins + dayMins; m += pottyStepMins) {
-        addEvent(
-          `walk-${walkIdx}-${Date.now()}`,
-          m,
-          `Walk / Potty for ${p.name}`,
-          `Interval: every ${plan.pottyLabel}`
-        );
-        walkIdx++;
-      }
-
-      return [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Cookie Tracker//Smart Dog Care//EN',
-        'CALSCALE:GREGORIAN',
-        ...events,
-        'END:VCALENDAR'
-      ].join('\r\n');
-    }
-
-    els.downloadIcsBtn.addEventListener('click', () => {
-      const p = saveProfile();
-      const plan = computePlan(p);
-      const ics = buildDailyIcs(p, plan);
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const safeName = (p.name || 'cookie').toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'cookie';
-      a.href = url;
-      a.download = `${safeName}-daily-schedule.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      els.icsStatus.textContent = `Downloaded ${a.download} with daily calendar alarms.`;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('tab-' + btn.dataset.tab).classList.add('active');
+      });
     });
 
     function playChime() {
+      if (settings.muted) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const now = ctx.currentTime;
@@ -731,250 +753,422 @@
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, now + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.2, now + i * 0.14 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+          gain.gain.setValueAtTime(0.12, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.3);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + i * 0.14);
-          osc.stop(now + i * 0.14 + 0.36);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.32);
         });
-      } catch {}
+      } catch (e) {}
     }
 
     function sendAlert(title, body) {
       playChime();
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body });
+        const opts = { body, tag: 'cookie-tracker-' + Date.now(), renotify: true }; (async () => { try { const reg = swRegistration || ('serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null); if (reg && typeof reg.showNotification === 'function') { await reg.showNotification(title, opts); return; } } catch (e) {} try { new Notification(title, opts); } catch (e) {} })();
       }
     }
 
-    function formatDuration(ms) {
-      const neg = ms < 0;
-      const abs = Math.abs(Math.floor(ms / 1000));
-      const h = String(Math.floor(abs / 3600)).padStart(2, '0');
-      const m = String(Math.floor((abs % 3600) / 60)).padStart(2, '0');
-      const s = String(abs % 60).padStart(2, '0');
-      return `${neg ? '-' : ''}${h}:${m}:${s}`;
+    function getPlanMetrics() {
+      const kg = Math.max(0.5, Number(profile.weightKg) || 8);
+      const totalMonths = (Number(profile.ageYears) || 0) * 12 + (Number(profile.ageMonths) || 0);
+      const rer = 70 * Math.pow(kg, 0.75);
+      const factor = Number(profile.activityProfile) || 2.0;
+      const mer = rer * factor;
+      const kcalPer100 = Math.max(100, Number(profile.foodKcal) || 365);
+      const dailyGrams = (mer / kcalPer100) * 100;
+
+      let mealsPerDay = totalMonths < 4 ? 4 : totalMonths < 12 ? 3 : 2;
+      if (profile.seniorSplit && totalMonths >= 84) mealsPerDay = 3;
+
+      const mealKcal = mer / mealsPerDay;
+      const mealGrams = dailyGrams / mealsPerDay;
+      const maxTreatsKcal = mer * 0.10;
+
+      const autoMealHrs = Math.max(3, Math.round((14 / mealsPerDay) * 2) / 2);
+      const autoWalkHrs = totalMonths < 4 ? 2 : totalMonths < 8 ? 3 : 5;
+      const mealHrs = Number(profile.customMealHrs) > 0 ? Number(profile.customMealHrs) : autoMealHrs;
+      const walkHrs = Number(profile.customWalkHrs) > 0 ? Number(profile.customWalkHrs) : autoWalkHrs;
+
+      let stage = 'Adult';
+      if (totalMonths < 4) stage = 'Young Pup';
+      else if (totalMonths < 12) stage = 'Puppy';
+      else if (totalMonths >= 84) stage = 'Senior';
+
+      const ageLabel = profile.ageYears > 0 ? `${profile.ageYears} yr${profile.ageMonths ? ' ' + profile.ageMonths + ' mo' : ''}` : `${profile.ageMonths} mo`;
+      return { kg, totalMonths, rer, mer, factor, dailyGrams, mealsPerDay, mealKcal, mealGrams, maxTreatsKcal, mealHrs, walkHrs, stage, ageLabel };
     }
 
-    function updatePlanUI() {
-      const p = saveProfile();
-      const plan = computePlan(p);
-      els.headerName.textContent = p.name;
-      document.title = `${p.name} Tracker — Smart Dog Care`;
-      els.lifeStage.textContent = plan.stage;
-      els.totalAgeText.textContent = `${p.years}y ${p.months}m (${plan.totalMonths} mos)`;
-      els.feedFreq.textContent = `${plan.mealsPerDay} meals/day`;
-      els.feedIntervalText.textContent = `Every ~${plan.feedIntervalHours.toFixed(1)} hrs (${p.dayStart}–${p.dayEnd})`;
-      els.mealPortion.textContent = `~${plan.mealGrams} g/meal`;
-      els.dailyPortionText.textContent = `~${plan.dailyGrams} g/day total`;
-      els.pottyInterval.textContent = `Every ${plan.pottyLabel}`;
-      return { p, plan };
+    function syncProfileInputs() {
+      $('dogName').value = profile.name;
+      $('ageYears').value = profile.ageYears;
+      $('ageMonths').value = profile.ageMonths;
+      $('weightKg').value = profile.weightKg;
+      $('activityProfile').value = profile.activityProfile;
+      $('foodKcal').value = profile.foodKcal;
+      $('wakeTime').value = profile.wakeTime;
+      $('bedTime').value = profile.bedTime;
+      $('customMealHrs').value = profile.customMealHrs;
+      $('customWalkHrs').value = profile.customWalkHrs;
+      $('postMealPottyToggle').checked = !!profile.postMealPotty;
+      $('seniorSplitToggle').checked = !!profile.seniorSplit;
     }
 
-    function renderHistory() {
-      const logs = loadLogs();
-      if (!logs.length) {
-        els.historyList.innerHTML = '<li class="empty">No activities logged yet. Tap a button above!</li>';
-        return;
-      }
-      const colors = {
-        'Ate Food': '#ea580c',
-        'Did Urine': '#ca8a04',
-        'Did Poop': '#78350f',
-        'Walked Out': '#16a34a'
-      };
-      els.historyList.innerHTML = logs.slice(0, 50).map(item => `
-        <li class="history-item">
-          <div>
-            <span class="badge" style="background:${colors[item.type] || '#6b7280'}">${item.type}</span>
-            <span>${new Date(item.ts).toLocaleString()}</span>
-          </div>
-          <button class="del-btn" data-id="${item.id}" title="Delete">✕</button>
-        </li>
-      `).join('');
+    function readProfileInputs() {
+      profile.name = $('dogName').value.trim() || 'Cookie';
+      profile.ageYears = Number($('ageYears').value) || 0;
+      profile.ageMonths = Number($('ageMonths').value) || 0;
+      profile.weightKg = Number($('weightKg').value) || 8;
+      profile.activityProfile = $('activityProfile').value;
+      profile.foodKcal = Number($('foodKcal').value) || 365;
+      profile.wakeTime = $('wakeTime').value || '07:00';
+      profile.bedTime = $('bedTime').value || '22:00';
+      profile.customMealHrs = Number($('customMealHrs').value) || 0;
+      profile.customWalkHrs = Number($('customWalkHrs').value) || 0;
+      profile.postMealPotty = $('postMealPottyToggle').checked;
+      profile.seniorSplit = $('seniorSplitToggle').checked;
+      localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
+      renderPlan();
+      tick();
     }
 
-    function tick() {
-      const { p, plan } = updatePlanUI();
-      const logs = loadLogs();
-      const now = Date.now();
-      const fired = getFiredMap();
+    ['dogName','ageYears','ageMonths','weightKg','activityProfile','foodKcal','wakeTime','bedTime','customMealHrs','customWalkHrs','postMealPottyToggle','seniorSplitToggle'].forEach(id => {
+      $(id).addEventListener('change', readProfileInputs);
+    });
 
-      const lastFeed = logs.find(l => l.type === 'Ate Food');
-      if (lastFeed) {
-        const dueAt = lastFeed.ts + plan.feedIntervalHours * 3600 * 1000;
-        const rem = dueAt - now;
-        els.feedCountdown.textContent = formatDuration(rem);
-        if (rem <= 0) {
-          els.feedTimerBox.classList.add('due');
-          els.feedStatus.textContent = `Time to feed ${p.name}!`;
-          if (fired.feed !== lastFeed.ts) {
-            setFired('feed', lastFeed.ts);
-            sendAlert(`Time to feed ${p.name}!`, `Recommended portion: ~${plan.mealGrams} g`);
-          }
-        } else {
-          els.feedTimerBox.classList.remove('due');
-          els.feedStatus.textContent = `Next meal at ${new Date(dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
-        }
-
-        const pottyCheckDue = lastFeed.ts + 15 * 60 * 1000;
-        const checkRem = pottyCheckDue - now;
-        const pottyAfterMeal = logs.some(l => (l.type === 'Did Urine' || l.type === 'Did Poop' || l.type === 'Walked Out') && l.ts > lastFeed.ts);
-        if (pottyAfterMeal) {
-          els.postMealBox.classList.remove('due');
-          els.postMealCountdown.textContent = 'Completed';
-          els.postMealStatus.textContent = 'Potty logged after meal';
-        } else if (checkRem <= 0) {
-          els.postMealBox.classList.add('due');
-          els.postMealCountdown.textContent = formatDuration(checkRem);
-          els.postMealStatus.textContent = `Take ${p.name} out for post-meal potty!`;
-          if (fired.postMeal !== lastFeed.ts) {
-            setFired('postMeal', lastFeed.ts);
-            sendAlert(`Post-meal potty check for ${p.name}`, '15 minutes have passed since eating.');
-          }
-        } else {
-          els.postMealBox.classList.remove('due');
-          els.postMealCountdown.textContent = formatDuration(checkRem);
-          els.postMealStatus.textContent = 'Take out when timer ends';
-        }
-      } else {
-        els.feedTimerBox.classList.remove('due');
-        els.feedCountdown.textContent = '--:--:--';
-        els.feedStatus.textContent = 'Log a meal to start';
-        els.postMealBox.classList.remove('due');
-        els.postMealCountdown.textContent = 'Inactive';
-        els.postMealStatus.textContent = 'Starts after Ate Food';
-      }
-
-      const lastOut = logs.find(l => l.type === 'Walked Out' || l.type === 'Did Urine' || l.type === 'Did Poop');
-      if (lastOut) {
-        const dueAt = lastOut.ts + plan.pottyHours * 3600 * 1000;
-        const rem = dueAt - now;
-        els.walkCountdown.textContent = formatDuration(rem);
-        if (rem <= 0) {
-          els.walkTimerBox.classList.add('due');
-          els.walkStatus.textContent = `Time for ${p.name}'s walk / potty!`;
-          if (fired.walk !== lastOut.ts) {
-            setFired('walk', lastOut.ts);
-            sendAlert(`Walk / Potty Reminder for ${p.name}`, `${plan.pottyLabel} interval reached.`);
-          }
-        } else {
-          els.walkTimerBox.classList.remove('due');
-          els.walkStatus.textContent = `Due at ${new Date(dueAt).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
-        }
-      } else {
-        els.walkTimerBox.classList.remove('due');
-        els.walkCountdown.textContent = '--:--:--';
-        els.walkStatus.textContent = 'Log walk or potty to start';
-      }
-    }
-
-    document.querySelectorAll('.action-btn').forEach(btn => {
+    document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const type = btn.dataset.type;
-        const logs = loadLogs();
-        logs.unshift({ id: Date.now() + Math.random(), type, ts: Date.now() });
-        saveLogs(logs);
-        renderHistory();
+        Object.assign(profile, PRESETS[btn.dataset.preset]);
+        syncProfileInputs();
+        localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
+        renderPlan();
         tick();
       });
     });
 
-    els.historyList.addEventListener('click', (e) => {
-      if (e.target.classList.contains('del-btn')) {
-        const id = Number(e.target.dataset.id);
-        const logs = loadLogs().filter(l => l.id !== id);
-        saveLogs(logs);
-        renderHistory();
-        tick();
-      }
-    });
-
-    function relockSafety() {
-      els.safetyLockToggle.checked = false;
-      els.clearHistoryBtn.disabled = true;
+    function renderPlan() {
+      const m = getPlanMetrics();
+      $('headerDogName').textContent = `${profile.name} Tracker`;
+      $('lifeStagePill').textContent = `${m.stage} · ${m.ageLabel} · ${m.kg} kg`;
+      $('wsavaGrid').innerHTML = `
+        <div class="plan-tile"><strong>RER (Resting Energy)</strong><div class="val">${Math.round(m.rer)} kcal/day</div><div class="sub">70 × ${m.kg}^0.75</div></div>
+        <div class="plan-tile"><strong>MER (Daily Target)</strong><div class="val">${Math.round(m.mer)} kcal/day</div><div class="sub">${m.factor}× RER multiplier</div></div>
+        <div class="plan-tile"><strong>Daily Food Amount</strong><div class="val">${Math.round(m.dailyGrams)} g/day</div><div class="sub">At ${profile.foodKcal} kcal/100g</div></div>
+        <div class="plan-tile"><strong>Per-Meal Portion</strong><div class="val">${Math.round(m.mealGrams)} g (${Math.round(m.mealKcal)} kcal)</div><div class="sub">${m.mealsPerDay} meals/day${profile.seniorSplit ? ' (Gentle Split)' : ''}</div></div>
+        <div class="plan-tile"><strong>Max 10% Treats</strong><div class="val">${Math.round(m.maxTreatsKcal)} kcal/day</div><div class="sub">WSAVA treat budget</div></div>
+        <div class="plan-tile"><strong>Schedule Cadence</strong><div class="val">Meal ${m.mealHrs}h · Potty ${m.walkHrs}h</div><div class="sub">Window ${profile.wakeTime}–${profile.bedTime}</div></div>
+      `;
     }
 
-    function closeClearModal() {
-      els.clearModal.classList.remove('open');
-      els.confirmClearCheck.checked = false;
-      els.confirmClearBtn.disabled = true;
-      relockSafety();
-    }
-
-    els.safetyLockToggle.addEventListener('change', () => {
-      els.clearHistoryBtn.disabled = !els.safetyLockToggle.checked;
+    document.querySelectorAll('.portion-chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.portion-chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selectedPortion = c.dataset.portion;
+      });
+    });
+    document.querySelectorAll('.stool-chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.stool-chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selectedStool = c.dataset.stool;
+      });
+    });
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        historyFilter = c.dataset.filter;
+        renderLogs();
+      });
     });
 
-    els.clearHistoryBtn.addEventListener('click', () => {
-      if (!els.safetyLockToggle.checked) return;
-      els.confirmClearCheck.checked = false;
-      els.confirmClearBtn.disabled = true;
-      els.clearModal.classList.add('open');
-    });
-
-    els.confirmClearCheck.addEventListener('change', () => {
-      els.confirmClearBtn.disabled = !els.confirmClearCheck.checked;
-    });
-
-    els.keepHistoryBtn.addEventListener('click', closeClearModal);
-
-    els.clearModal.addEventListener('click', (e) => {
-      if (e.target === els.clearModal) closeClearModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && els.clearModal.classList.contains('open')) {
-        closeClearModal();
-      }
-    });
-
-    els.confirmClearBtn.addEventListener('click', () => {
-      if (!els.confirmClearCheck.checked) return;
-      localStorage.removeItem(LOGS_KEY);
-      localStorage.removeItem(FIRED_KEY);
-      renderHistory();
+    function saveLogs() {
+      logs.sort((a, b) => b.ts - a.ts);
+      localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+      renderLogs();
       tick();
-      closeClearModal();
+    }
+
+    function addLog(type, ts = Date.now(), note = '') {
+      let detail = note;
+      if (!detail) {
+        if (type === 'food') detail = selectedPortion;
+        if (type === 'poop') detail = selectedStool;
+      }
+      logs.unshift({ id: Date.now() + Math.random(), type, ts, detail });
+      saveLogs();
+    }
+
+    document.querySelectorAll('.tap-card').forEach(btn => {
+      btn.addEventListener('click', () => addLog(btn.dataset.log));
     });
 
-    [els.dogName, els.ageYears, els.ageMonths, els.weightKg, els.dayStart, els.dayEnd].forEach(input => {
-      input.addEventListener('input', tick);
+    $('undoLastBtn').addEventListener('click', () => {
+      if (logs.length === 0) return;
+      logs.shift();
+      saveLogs();
+    });
+
+    $('loadSampleBtn').addEventListener('click', () => {
+      const now = Date.now();
+      const h = 3600000;
+      logs = [
+        { id: now - 1, type: 'walk', ts: now - 1.2 * h, detail: 'Morning sniff walk' },
+        { id: now - 2, type: 'poop', ts: now - 1.4 * h, detail: 'Normal' },
+        { id: now - 3, type: 'urine', ts: now - 2.5 * h, detail: '' },
+        { id: now - 4, type: 'food', ts: now - 3.0 * h, detail: 'Full Meal' }
+      ].concat(logs);
+      saveLogs();
+    });
+
+    const LABELS = { food: '🍖 Ate Food', urine: '💧 Did Urine', poop: '💩 Did Poop', walk: '🦮 Walked Out' };
+
+    function renderEntry(entry) {
+      const d = new Date(entry.ts);
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dateStr = d.toLocaleDateString();
+      return `<div class="timeline-item">
+        <div><strong>${LABELS[entry.type] || entry.type}</strong> ${entry.detail ? `<span class="pill">${entry.detail}</span>` : ''}
+          <div class="muted">${dateStr} at ${timeStr}</div>
+        </div>
+        <button type="button" onclick="deleteLog(${entry.id})">Delete</button>
+      </div>`;
+    }
+    window.deleteLog = function(id) {
+      logs = logs.filter(l => l.id !== id);
+      saveLogs();
+    };
+
+    function renderLogs() {
+      const todayStr = new Date().toDateString();
+      const todayLogs = logs.filter(l => new Date(l.ts).toDateString() === todayStr);
+      $('statFood').textContent = todayLogs.filter(l => l.type === 'food').length;
+      $('statUrine').textContent = todayLogs.filter(l => l.type === 'urine').length;
+      $('statPoop').textContent = todayLogs.filter(l => l.type === 'poop').length;
+      $('statWalk').textContent = todayLogs.filter(l => l.type === 'walk').length;
+
+      $('todayTimeline').innerHTML = todayLogs.length
+        ? todayLogs.map(renderEntry).join('')
+        : '<p class="muted">No activities logged today yet.</p>';
+
+      const filtered = historyFilter === 'all' ? logs : logs.filter(l => l.type === historyFilter);
+      $('fullHistoryList').innerHTML = filtered.length
+        ? filtered.map(renderEntry).join('')
+        : '<p class="muted">No matching history entries.</p>';
+    }
+
+    function fmtCountdown(ms) {
+      const abs = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(abs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((abs % 3600) / 60)).padStart(2, '0');
+      const s = String(abs % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    const notifiedDueKeys = new Set(); function tick() {
+      const m = getPlanMetrics();
+      const now = Date.now();
+      const lastMeal = logs.find(l => l.type === 'food' && l.detail !== 'Treat');
+      const lastPotty = logs.find(l => l.type === 'walk' || l.type === 'urine' || l.type === 'poop');
+
+      let mealDue = false;
+      let walkDue = false;
+      let overdueMsg = '';
+
+      if (lastMeal) {
+        const intervalMs = m.mealHrs * 3600000;
+        const dueAt = lastMeal.ts + intervalMs;
+        const rem = dueAt - now;
+        $('mealDueAt').textContent = new Date(dueAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (rem <= 0) {
+          mealDue = true;
+          $('mealCountdown').textContent = 'OVERDUE';
+          $('mealSub').textContent = `Overdue by ${fmtCountdown(-rem)}`;
+          $('mealProgress').style.width = '100%';
+          overdueMsg = `${profile.name}'s meal is overdue!`;
+        } else {
+          $('mealCountdown').textContent = fmtCountdown(rem);
+          $('mealSub').textContent = `Every ${m.mealHrs}h · ${Math.round(m.mealGrams)}g`;
+          $('mealProgress').style.width = Math.min(100, Math.round(((intervalMs - rem) / intervalMs) * 100)) + '%';
+        }
+      } else {
+        $('mealCountdown').textContent = '--:--:--';
+        $('mealDueAt').textContent = 'Ready';
+        $('mealSub').textContent = 'Log a meal to start timer';
+        $('mealProgress').style.width = '0%';
+      }
+      $('mealCard').classList.toggle('due', mealDue);
+
+      const postMealActive = profile.postMealPotty && lastMeal && (!lastPotty || lastPotty.ts < lastMeal.ts);
+      if (postMealActive) {
+        const intervalMs = 15 * 60000;
+        const dueAt = lastMeal.ts + intervalMs;
+        const rem = dueAt - now;
+        $('walkDueAt').textContent = new Date(dueAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (rem <= 0) {
+          walkDue = true;
+          $('walkCountdown').textContent = 'POTTY DUE';
+          $('walkSub').textContent = '15m post-meal potty check due!';
+          $('walkProgress').style.width = '100%';
+          overdueMsg = overdueMsg || `${profile.name}'s 15-minute post-meal potty check is due!`;
+        } else {
+          $('walkCountdown').textContent = fmtCountdown(rem);
+          $('walkSub').textContent = '15-min post-meal potty check';
+          $('walkProgress').style.width = Math.min(100, Math.round(((intervalMs - rem) / intervalMs) * 100)) + '%';
+        }
+      } else if (lastPotty) {
+        const intervalMs = m.walkHrs * 3600000;
+        const dueAt = lastPotty.ts + intervalMs;
+        const rem = dueAt - now;
+        $('walkDueAt').textContent = new Date(dueAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (rem <= 0) {
+          walkDue = true;
+          $('walkCountdown').textContent = 'OVERDUE';
+          $('walkSub').textContent = `Overdue by ${fmtCountdown(-rem)}`;
+          $('walkProgress').style.width = '100%';
+          overdueMsg = overdueMsg || `${profile.name}'s walk/potty break is overdue!`;
+        } else {
+          $('walkCountdown').textContent = fmtCountdown(rem);
+          $('walkSub').textContent = `Every ${m.walkHrs}h`;
+          $('walkProgress').style.width = Math.min(100, Math.round(((intervalMs - rem) / intervalMs) * 100)) + '%';
+        }
+      } else {
+        $('walkCountdown').textContent = '--:--:--';
+        $('walkDueAt').textContent = 'Ready';
+        $('walkSub').textContent = 'Log a walk or potty to start timer';
+        $('walkProgress').style.width = '0%';
+      }
+      $('walkCard').classList.toggle('due', walkDue);
+
+      const showBanner = settings.alerts && (mealDue || walkDue) && now > (settings.snoozeUntil || 0);
+      $('overdueBanner').classList.toggle('visible', showBanner);
+      if (showBanner) { $('overdueText').textContent = overdueMsg; if (mealDue && lastMeal && !notifiedDueKeys.has('meal_' + lastMeal.ts)) { notifiedDueKeys.add('meal_' + lastMeal.ts); sendAlert(`${profile.name} Meal Due`, `${profile.name}'s meal (${Math.round(m.mealGrams)}g) is due!`); } if (walkDue) { if (postMealActive && lastMeal && !notifiedDueKeys.has('postmeal_' + lastMeal.ts)) { notifiedDueKeys.add('postmeal_' + lastMeal.ts); sendAlert(`${profile.name} Potty Check`, `${profile.name}'s 15-minute post-meal potty check is due!`); } else if (!postMealActive && lastPotty && !notifiedDueKeys.has('walk_' + lastPotty.ts)) { notifiedDueKeys.add('walk_' + lastPotty.ts); sendAlert(`${profile.name} Walk / Potty Due`, `${profile.name}'s walk/potty break is due!`); } } }
+
+      $('puppyStatusTitle').textContent = (mealDue || walkDue)
+        ? `${profile.name} needs attention!`
+        : `${profile.name} is happy & on schedule!`;
+    }
+
+    $('overdueLogNowBtn').addEventListener('click', () => {
+      const type = $('mealCard').classList.contains('due') ? 'food' : 'walk';
+      addLog(type);
+    });
+    $('overdueSnoozeBtn').addEventListener('click', () => {
+      settings.snoozeUntil = Date.now() + 15 * 60000;
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+      tick();
+    });
+
+    $('openEarlierModalBtn').addEventListener('click', () => {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      $('earlierDateTime').value = now.toISOString().slice(0, 16);
+      $('earlierNote').value = '';
+      $('earlierModal').classList.add('open');
+    });
+    $('cancelEarlierBtn').addEventListener('click', () => $('earlierModal').classList.remove('open'));
+    $('saveEarlierBtn').addEventListener('click', () => {
+      const ts = new Date($('earlierDateTime').value).getTime() || Date.now();
+      addLog($('earlierType').value, ts, $('earlierNote').value.trim());
+      $('earlierModal').classList.remove('open');
     });
 
     function updateNotifBtn() {
       if (!('Notification' in window)) {
-        els.notifBtn.textContent = 'Notifications Unsupported';
-        els.notifBtn.disabled = true;
+        $('notifBtn').textContent = 'Notifications Unsupported';
       } else if (Notification.permission === 'granted') {
-        els.notifBtn.textContent = 'Notifications Enabled ✓';
+        $('notifBtn').textContent = 'Notifications Enabled ✓';
       } else if (Notification.permission === 'denied') {
-        els.notifBtn.textContent = 'Notifications Blocked';
+        $('notifBtn').textContent = 'Notifications Blocked';
       } else {
-        els.notifBtn.textContent = 'Enable Notifications';
+        $('notifBtn').textContent = 'Enable System Notifications';
       }
     }
-
-    els.notifBtn.addEventListener('click', async () => {
+    $('notifBtn').addEventListener('click', async () => {
       if ('Notification' in window) {
         await Notification.requestPermission();
         updateNotifBtn();
       }
     });
-
-    els.testAlertBtn.addEventListener('click', () => {
-      const name = els.dogName.value.trim() || 'Cookie';
-      sendAlert(`${name} Tracker`, 'Reminder chime & notification test!');
+    $('testAlertBtn').addEventListener('click', () => {
+      sendAlert(`${profile.name} Tracker`, 'Reminder chime & notification test!');
     });
 
-    loadTheme();
-    loadProfile();
+    $('exportIcsBtn').addEventListener('click', () => {
+      const m = getPlanMetrics();
+      const [wh, wm] = profile.wakeTime.split(':').map(Number);
+      const pad = n => String(n).padStart(2, '0');
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+      let events = '';
+      for (let i = 0; i < m.mealsPerDay; i++) {
+        const hr = Math.min(22, (wh || 7) + Math.round(i * m.mealHrs));
+        events += `BEGIN:VEVENT\r\nSUMMARY:${profile.name} Meal (${Math.round(m.mealGrams)}g)\r\nDTSTART:${ymd}T${pad(hr)}${pad(wm||0)}00\r\nDURATION:PT15M\r\nRRULE:FREQ=DAILY\r\nEND:VEVENT\r\n`;
+      }
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Cookie Tracker//EN\r\n${events}END:VCALENDAR\r\n`;
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${profile.name.toLowerCase()}-schedule.ics`;
+      a.click();
+    });
+
+    $('exportJsonBtn').addEventListener('click', () => {
+      const data = JSON.stringify({ profile, logs, settings }, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      a.download = 'cookie-tracker-backup.json';
+      a.click();
+    });
+    $('importJsonBtn').addEventListener('click', () => $('importJsonInput').click());
+    $('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.logs)) logs = parsed.logs;
+          if (parsed.profile) Object.assign(profile, parsed.profile);
+          localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
+          syncProfileInputs();
+          renderPlan();
+          saveLogs();
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    });
+
+    $('safetyLockCheckbox').addEventListener('change', () => {
+      $('openClearModalBtn').disabled = $('safetyLockCheckbox').checked;
+    });
+    $('openClearModalBtn').addEventListener('click', () => {
+      $('clearConfirmCheckbox').checked = false;
+      $('confirmClearBtn').disabled = true;
+      $('clearModal').classList.add('open');
+    });
+    $('clearConfirmCheckbox').addEventListener('change', () => {
+      $('confirmClearBtn').disabled = !$('clearConfirmCheckbox').checked;
+    });
+    $('keepHistoryBtn').addEventListener('click', () => {
+      $('clearModal').classList.remove('open');
+    });
+    $('confirmClearBtn').addEventListener('click', () => {
+      logs = [];
+      saveLogs();
+      $('clearModal').classList.remove('open');
+      $('safetyLockCheckbox').checked = true;
+      $('openClearModalBtn').disabled = true;
+    });
+
+    syncProfileInputs();
+    renderPlan();
     updateNotifBtn();
-    renderHistory();
+    renderLogs();
     tick();
-    setInterval(tick, 1000);
+    function startDeadlineWorker() { try { const workerBlob = new Blob(['setInterval(() => self.postMessage("tick"), 1000);'], { type: 'application/javascript' }); const worker = new Worker(URL.createObjectURL(workerBlob)); worker.onmessage = () => tick(); worker.onerror = () => { worker.terminate(); setInterval(tick, 1000); }; } catch (e) { setInterval(tick, 1000); } } startDeadlineWorker();
   </script>
 </body>
 </html>
