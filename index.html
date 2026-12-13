@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Cookie Tracker -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,11 +16,45 @@
       --accent: #d97706;
       --accent-dark: #b45309;
       --border: #f3e8d8;
+      --input-bg: #ffffff;
+      --input-border: #d1d5db;
+      --stat-bg: #fffbeb;
+      --stat-border: #fde68a;
+      --due-bg: #fef2f2;
+      --secondary-bg: #e5e7eb;
+      --secondary-text: #374151;
+      --modal-bg: #ffffff;
+      --modal-backdrop: rgba(0, 0, 0, 0.45);
+      --danger-bg: #fff5f5;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
       --food: #ea580c;
       --urine: #ca8a04;
       --poop: #78350f;
       --walk: #16a34a;
       --alert: #dc2626;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #fbbf24;
+      --border: #334155;
+      --input-bg: #0f172a;
+      --input-border: #475569;
+      --stat-bg: #172033;
+      --stat-border: #475569;
+      --due-bg: #3b181c;
+      --secondary-bg: #334155;
+      --secondary-text: #e2e8f0;
+      --modal-bg: #1e293b;
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+      --danger-bg: #2a161b;
+      --danger-border: #7f1d1d;
+      --danger-text: #fca5a5;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,6 +63,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
     }
     .container {
       max-width: 820px;
@@ -81,7 +117,9 @@
     input[type="text"], input[type="number"], input[type="time"] {
       width: 100%;
       padding: 8px 10px;
-      border: 1px solid #d1d5db;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
       border-radius: 8px;
       font-size: 0.95rem;
     }
@@ -91,8 +129,8 @@
       gap: 12px;
     }
     .stat-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--stat-bg);
+      border: 1px solid var(--stat-border);
       border-radius: 10px;
       padding: 12px;
     }
@@ -124,7 +162,7 @@
     }
     .timer-box.due {
       border-color: var(--alert);
-      background: #fef2f2;
+      background: var(--due-bg);
     }
     .timer-title {
       font-size: 0.85rem;
@@ -172,9 +210,17 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .small-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .small-btn.secondary {
-      background: #e5e7eb;
-      color: #374151;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+    }
+    .small-btn.danger {
+      background: var(--alert);
+      color: #fff;
     }
     .toolbar {
       display: flex;
@@ -215,6 +261,75 @@
       font-size: 0.9rem;
     }
     .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 16px; }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .row-flex {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .danger-zone {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .danger-zone h2 {
+      color: var(--danger-text);
+    }
+    .danger-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .modal-content h3 {
+      margin: 0 0 8px;
+      color: var(--danger-text);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
@@ -225,8 +340,9 @@
         <p class="subtitle">Smart dog feeding, urine, poop &amp; walk tracker with age-based reminders</p>
       </div>
       <div class="toolbar">
-        <button class="small-btn" id="notifBtn">Enable Notifications</button>
-        <button class="small-btn secondary" id="testAlertBtn">Test Chime</button>
+        <button class="small-btn secondary" id="themeToggleBtn" type="button">🌙 Night</button>
+        <button class="small-btn" id="notifBtn" type="button">Enable Notifications</button>
+        <button class="small-btn secondary" id="testAlertBtn" type="button">Test Chime</button>
       </div>
     </header>
 
@@ -318,18 +434,52 @@
     </section>
 
     <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;">Activity History</h2>
-        <button class="small-btn secondary" id="clearHistoryBtn">Clear History</button>
+      <h2>Closed-Tab Calendar Reminders</h2>
+      <p class="stat-sub" style="margin-top:0;">Export your dog's daily feeding and walk/potty schedule to your phone or computer's built-in Calendar app with alarms so reminders fire even when the browser tab is closed—no extra app required.</p>
+      <div class="row-flex">
+        <button class="small-btn" id="downloadIcsBtn" type="button">Download Daily Schedule (.ics)</button>
+        <span class="stat-sub" id="icsStatus"></span>
       </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;">Activity History</h2>
       <ul class="history-list" id="historyList"></ul>
     </section>
+
+    <section class="card danger-zone">
+      <h2>Danger Zone</h2>
+      <p class="stat-sub" style="margin-top:0;">Clearing history permanently removes all logged activities. Unlock the Safety Lock below to enable this action.</p>
+      <div class="danger-controls">
+        <label class="toggle-label">
+          <input type="checkbox" id="safetyLockToggle" />
+          <span>Safety Lock: Unlock Clear History</span>
+        </label>
+        <button class="small-btn danger" id="clearHistoryBtn" type="button" disabled>Clear History</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-content">
+      <h3 id="clearModalTitle">Permanently Clear All History?</h3>
+      <p class="stat-sub" style="margin-bottom:12px;">This will permanently delete all logged meals, urine, poop, and walk records. This cannot be undone.</p>
+      <label class="toggle-label">
+        <input type="checkbox" id="confirmClearCheck" />
+        <span>Yes, permanently clear all history</span>
+      </label>
+      <div class="modal-actions">
+        <button class="small-btn secondary" id="keepHistoryBtn" type="button">Keep History</button>
+        <button class="small-btn danger" id="confirmClearBtn" type="button" disabled>Confirm Clear History</button>
+      </div>
+    </div>
   </div>
 
   <script>
     const PROFILE_KEY = 'cookie_tracker_profile_v1';
     const LOGS_KEY = 'cookie_tracker_logs_v1';
     const FIRED_KEY = 'cookie_tracker_fired_v1';
+    const THEME_KEY = 'cookie_tracker_theme_v1';
 
     const els = {
       headerName: document.getElementById('headerName'),
@@ -358,8 +508,35 @@
       historyList: document.getElementById('historyList'),
       notifBtn: document.getElementById('notifBtn'),
       testAlertBtn: document.getElementById('testAlertBtn'),
-      clearHistoryBtn: document.getElementById('clearHistoryBtn')
+      themeToggleBtn: document.getElementById('themeToggleBtn'),
+      safetyLockToggle: document.getElementById('safetyLockToggle'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+      clearModal: document.getElementById('clearModal'),
+      confirmClearCheck: document.getElementById('confirmClearCheck'),
+      keepHistoryBtn: document.getElementById('keepHistoryBtn'),
+      confirmClearBtn: document.getElementById('confirmClearBtn'),
+      downloadIcsBtn: document.getElementById('downloadIcsBtn'),
+      icsStatus: document.getElementById('icsStatus')
     };
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      els.themeToggleBtn.textContent = isDark ? '☀️ Day' : '🌙 Night';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#d97706');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || 'light';
+      applyTheme(saved);
+    }
+
+    els.themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
 
     function loadProfile() {
       try {
@@ -442,6 +619,108 @@
 
       return { totalMonths, stage, mealsPerDay, feedIntervalHours, dailyGrams, mealGrams, pottyHours, pottyLabel };
     }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatIcsLocal(date) {
+      return (
+        date.getFullYear() +
+        pad2(date.getMonth() + 1) +
+        pad2(date.getDate()) +
+        'T' +
+        pad2(date.getHours()) +
+        pad2(date.getMinutes()) +
+        '00'
+      );
+    }
+
+    function buildDailyIcs(p, plan) {
+      const now = new Date();
+      const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const startMins = parseMinutes(p.dayStart);
+      let dayMins = parseMinutes(p.dayEnd) - startMins;
+      if (dayMins <= 0) dayMins += 24 * 60;
+      const stamp = formatIcsLocal(now);
+
+      const events = [];
+      const addEvent = (uid, offsetMins, summary, desc) => {
+        const dtStart = new Date(base.getTime() + offsetMins * 60 * 1000);
+        const dtEnd = new Date(dtStart.getTime() + 15 * 60 * 1000);
+        events.push([
+          'BEGIN:VEVENT',
+          `UID:${uid}@cookietracker`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${formatIcsLocal(dtStart)}`,
+          `DTEND:${formatIcsLocal(dtEnd)}`,
+          'RRULE:FREQ=DAILY',
+          `SUMMARY:${summary}`,
+          `DESCRIPTION:${desc}`,
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${summary}`,
+          'TRIGGER:PT0S',
+          'END:VALARM',
+          'END:VEVENT'
+        ].join('\r\n'));
+      };
+
+      const feedStepMins = Math.round(plan.feedIntervalHours * 60);
+      for (let i = 0; i < plan.mealsPerDay; i++) {
+        const mealOffset = startMins + i * feedStepMins;
+        addEvent(
+          `meal-${i + 1}-${Date.now()}`,
+          mealOffset,
+          `Feed ${p.name} (Meal ${i + 1}/${plan.mealsPerDay})`,
+          `Recommended portion: ~${plan.mealGrams} g`
+        );
+        addEvent(
+          `postmeal-${i + 1}-${Date.now()}`,
+          mealOffset + 15,
+          `Post-meal potty check for ${p.name}`,
+          `15 minutes after Meal ${i + 1}`
+        );
+      }
+
+      const pottyStepMins = Math.max(30, Math.round(plan.pottyHours * 60));
+      let walkIdx = 1;
+      for (let m = startMins; m <= startMins + dayMins; m += pottyStepMins) {
+        addEvent(
+          `walk-${walkIdx}-${Date.now()}`,
+          m,
+          `Walk / Potty for ${p.name}`,
+          `Interval: every ${plan.pottyLabel}`
+        );
+        walkIdx++;
+      }
+
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Cookie Tracker//Smart Dog Care//EN',
+        'CALSCALE:GREGORIAN',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+    }
+
+    els.downloadIcsBtn.addEventListener('click', () => {
+      const p = saveProfile();
+      const plan = computePlan(p);
+      const ics = buildDailyIcs(p, plan);
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (p.name || 'cookie').toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'cookie';
+      a.href = url;
+      a.download = `${safeName}-daily-schedule.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      els.icsStatus.textContent = `Downloaded ${a.download} with daily calendar alarms.`;
+    });
 
     function playChime() {
       try {
@@ -613,11 +892,52 @@
       }
     });
 
+    function relockSafety() {
+      els.safetyLockToggle.checked = false;
+      els.clearHistoryBtn.disabled = true;
+    }
+
+    function closeClearModal() {
+      els.clearModal.classList.remove('open');
+      els.confirmClearCheck.checked = false;
+      els.confirmClearBtn.disabled = true;
+      relockSafety();
+    }
+
+    els.safetyLockToggle.addEventListener('change', () => {
+      els.clearHistoryBtn.disabled = !els.safetyLockToggle.checked;
+    });
+
     els.clearHistoryBtn.addEventListener('click', () => {
+      if (!els.safetyLockToggle.checked) return;
+      els.confirmClearCheck.checked = false;
+      els.confirmClearBtn.disabled = true;
+      els.clearModal.classList.add('open');
+    });
+
+    els.confirmClearCheck.addEventListener('change', () => {
+      els.confirmClearBtn.disabled = !els.confirmClearCheck.checked;
+    });
+
+    els.keepHistoryBtn.addEventListener('click', closeClearModal);
+
+    els.clearModal.addEventListener('click', (e) => {
+      if (e.target === els.clearModal) closeClearModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.clearModal.classList.contains('open')) {
+        closeClearModal();
+      }
+    });
+
+    els.confirmClearBtn.addEventListener('click', () => {
+      if (!els.confirmClearCheck.checked) return;
       localStorage.removeItem(LOGS_KEY);
       localStorage.removeItem(FIRED_KEY);
       renderHistory();
       tick();
+      closeClearModal();
     });
 
     [els.dogName, els.ageYears, els.ageMonths, els.weightKg, els.dayStart, els.dayEnd].forEach(input => {
@@ -649,6 +969,7 @@
       sendAlert(`${name} Tracker`, 'Reminder chime & notification test!');
     });
 
+    loadTheme();
     loadProfile();
     updateNotifBtn();
     renderHistory();
