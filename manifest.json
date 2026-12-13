@@ -2,7 +2,7 @@
   "name": "Cookie Tracker",
   "short_name": "Cookie Tracker",
   "description": "Smart dog feeding, urine, poop & walk tracker with age-based reminders",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fff8f0",
   "theme_color": "#d97706",
